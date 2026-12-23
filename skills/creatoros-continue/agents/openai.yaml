@@ -1,4 +1,0 @@
-interface:
-  display_name: "Continue CreatorOS 2.0"
-  short_description: "Verify the last milestone and resume CreatorOS work"
-  default_prompt: "Use $creatoros-continue to verify the last CreatorOS 2.0 milestone, finish the next incomplete one, and update the handoff."

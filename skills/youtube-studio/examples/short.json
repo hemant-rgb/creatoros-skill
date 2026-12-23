@@ -1,0 +1,15 @@
+{
+  "title": "Give the first cut a job",
+  "format": "short",
+  "series": "EDIT NOTES",
+  "accent": "#ff956b",
+  "description": "An editing exercise. Cut a ten-second demo two ways, then decide which version makes the result easier to see.",
+  "tones": true,
+  "cover": 4.6,
+  "scenes": [
+    {"kind":"type","label":"An editing drill","headline":"Show me\nthe result.","text":"00:01","seconds":3,"caption":"Open with the moment something changes."},
+    {"kind":"bars","label":"Two example cuts","headline":"Same ten\nseconds.","bars":[["Intro in cut A",6],["Intro in cut B",1]],"seconds":4,"caption":"Try a six-second intro. Then try just one second."},
+    {"kind":"shape","solid":"octahedron","label":"Playback","headline":"Watch both\non mute.","from":[-5,0,0],"to":[26,135,20],"seconds":3.5,"caption":"Which cut makes the change easier to see?"},
+    {"kind":"type","label":"Keep the evidence","headline":"Keep that\nversion.","text":"A or B?","seconds":2.5,"caption":"Then bring the sound back."}
+  ]
+}

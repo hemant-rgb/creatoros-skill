@@ -1,0 +1,8 @@
+{
+  "name": "creatoros-youtube-studio",
+  "private": true,
+  "version": "2.0.0",
+  "description": "Optional local MP4 renderer for CreatorOS",
+  "engines": { "node": ">=20" },
+  "dependencies": { "@napi-rs/canvas": "0.1.80" }
+}

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src blob:; media-src blob:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CreatorOS • Video workbench</title>
+<style>
+*{box-sizing:border-box}body{background:#121514;color:#f7f6ee;font:15px/1.5 system-ui,sans-serif;margin:0;--line:#363b39;--lime:#ccfa73;--muted:#adb7b1;color-scheme:dark}
+main,header{max-width:1400px;margin:auto;padding:0 4vw}header{height:78px;display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--line)}
+.logo{position:relative;width:27px;height:27px;border:2px solid var(--lime);border-radius:50%}
+.logo:before{content:"";position:absolute;inset:5px 4px 5px 8px;background:var(--lime);clip-path:polygon(0 0,100% 50%,0 100%)}
+header b{font-size:21px;letter-spacing:-1px}header span{margin-left:auto;color:var(--lime)}
+header span,small,.label,output{font:12px ui-monospace,monospace;letter-spacing:1px}
+h1{font-size:clamp(22px,3vw,36px);line-height:1.2;letter-spacing:-.04em;margin:24px 0}
+.workspace{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(300px,1fr);gap:28px}
+nav,.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}nav{margin:20px 0 0}
+button,select,a.action,.file{font:600 14px system-ui;cursor:pointer;border:1px solid #515953;border-radius:7px;padding:10px 14px;background:#232825;color:inherit;text-decoration:none}
+button:hover,select:hover,.file:hover{border-color:var(--lime)}.primary{background:var(--lime);border-color:var(--lime);color:#152009}
+button:disabled,select:disabled,.file:has(:disabled){opacity:.5;cursor:default}
+section,aside{min-width:0}aside{background:#1d211f;border-radius:14px;border:1px solid var(--line);padding:18px;align-self:start}
+.stage{background:#070908;border-radius:12px;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;overflow:hidden}
+canvas{display:block;max-width:100%;max-height:61vh;width:auto;height:auto;aspect-ratio:auto}
+canvas.landscape{width:100%;max-height:none}
+.controls{padding:14px 0;border-bottom:1px solid var(--line)}input[type=range]{flex:1;min-width:60px;accent-color:var(--lime)}
+#shots{display:flex;gap:8px;overflow-x:auto;padding:14px 0}
+#shots button{text-align:left;min-width:117px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:10px}
+#shots small{display:block;color:var(--muted);font-size:11px;margin-bottom:6px;letter-spacing:0}
+#shots .current{border-color:var(--lime);background:#263423}
+p{font-size:14px;color:var(--muted);margin:10px 0}#status{overflow-wrap:anywhere;color:var(--lime);min-height:22px}
+textarea{display:block;border:1px solid #47524c;border-radius:8px;color:#e8efe7;background:#111513;width:100%;font:13px/1.6 ui-monospace,monospace;resize:vertical;padding:13px;min-height:230px;height:39vh;margin:12px 0}
+#time{letter-spacing:0}summary{cursor:pointer}small,.label{color:var(--muted)}[hidden]{display:none!important}
+.file input{position:absolute;width:1px;height:1px;opacity:0}.file:focus-within{outline:2px solid white}footer{padding:16px 0 32px}
+@media(max-width:840px){.workspace{grid-template-columns:minmax(0,1fr);gap:10px}header{height:60px}button,select,.file{padding:9px;font-size:13px}h1{margin:18px 0}header span{font-size:10px}}
+</style>
+<script src="engine.js" defer></script>
+<script src="studio.js" defer></script>
+</head>
+<body>
+<header><i class="logo"></i><b>CreatorOS</b><span>● LOCAL STUDIO</span></header>
+<main>
+<h1 id="title">Video workbench</h1>
+<div class="workspace">
+<section aria-label="Video preview">
+<div class="stage"><canvas width="640" height="360" id="screen" aria-label="Current video frame"></canvas></div>
+<div class="row controls">
+<button id="play" class="primary">▶ Play</button>
+<input id="seek" type="range" min="0" max="1" value="0" step="1" aria-label="Frame">
+<output id="time"></output>
+</div>
+<div id="shots" aria-label="Jump to a shot"></div>
+<div class="row"><button id="record" class="primary">Record video</button><a class="action primary" id="save" hidden>Save video</a><button id="cover">Save cover</button><button id="subs">Captions</button></div>
+<p id="status" role="status" aria-live="polite">Loading local renderer…</p>
+<p>Recording plays the cut in real time. Keep this tab active. Check the saved file before sharing.</p>
+</section>
+<aside>
+<div class="row">
+<label class="file">Open project<input type="file" id="open" accept=".json"></label>
+<label class="file">Attach media<input id="media" type="file" multiple accept=".jpeg,.jpg,.png,.webp,.mp3,.m4a,.wav"></label>
+</div>
+<p>Paste a storyboard from your assistant or edit this example. For local images and audio, attach the matching filenames before applying.</p>
+<label class="label" for="project">STORYBOARD · JSON</label>
+<textarea id="project" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+<div class="row"><button id="apply" class="primary">Apply edits</button><button id="json">Save JSON</button></div>
+<nav><select id="format" aria-label="Aspect ratio"><option value="wide">16:9 · Wide</option><option value="short">9:16 · Short</option><option value="square">1:1 · Square</option></select>
+<select id="quality" aria-label="Resolution"><option value="draft">Draft · 360p</option><option value="hd">HD · 720p</option></select></nav>
+<p>Changes to format and size apply to the preview. Save your JSON before leaving. No autosave or uploads.</p>
+</aside>
+</div>
+<footer><small>CREATOROS &nbsp; / &nbsp; OFFLINE VIDEO TOOLS</small></footer>
+</main>
+</body>
+</html>

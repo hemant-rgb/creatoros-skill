@@ -1,0 +1,4 @@
+interface:
+  display_name: "CreatorOS · YouTube Studio"
+  short_description: "Make and review YouTube videos and Shorts locally"
+  default_prompt: "Use $youtube-studio to turn my idea into an original YouTube video, render a local draft, and prepare captions and a thumbnail for my review."

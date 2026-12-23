@@ -1,0 +1,81 @@
+{
+  "title": "Can a cube cast a hexagonal shadow?",
+  "series": "GEOMETRY LAB",
+  "format": "wide",
+  "accent": "#ffba58",
+  "tones": true,
+  "cover": 10.5,
+  "description": "Follow the outline of one rotating cube under parallel light. Look straight along a body diagonal and six outer edges form a regular hexagon.",
+  "scenes": [
+    {
+      "kind": "shape",
+      "label": "The puzzle",
+      "headline": "Six sides.\nOne cube?",
+      "seconds": 3.5,
+      "from": [
+        -35.264,
+        45,
+        -33
+      ],
+      "to": [
+        -35.264,
+        45,
+        0
+      ],
+      "shadow": true,
+      "caption": "Could this shadow come from a cube?"
+    },
+    {
+      "kind": "shape",
+      "label": "Face first",
+      "headline": "Start with\na square.",
+      "seconds": 3.5,
+      "from": [
+        -16,
+        26,
+        -8
+      ],
+      "to": [
+        0,
+        0,
+        0
+      ],
+      "caption": "Shine parallel light straight at one face."
+    },
+    {
+      "kind": "shape",
+      "label": "Change the angle",
+      "headline": "Aim for\na corner.",
+      "seconds": 4,
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        -35.264,
+        45,
+        0
+      ],
+      "caption": "Turn the cube until two opposite corners line up."
+    },
+    {
+      "kind": "shape",
+      "label": "The reveal",
+      "headline": "Trace the\noutline.",
+      "seconds": 4,
+      "from": [
+        -35.264,
+        45,
+        0
+      ],
+      "to": [
+        -35.264,
+        45,
+        0
+      ],
+      "trace": true,
+      "caption": "Six equal edges make a regular hexagon."
+    }
+  ]
+}
